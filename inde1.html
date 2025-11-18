@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master DOM Manipulation: Part 1</title>
+    </head>
+    <style>
+      input{
+        background-color: red;
+        font-size: 12px;
+      }  
+    </style>
+    <body>
+        <!-- selecting parent,child,slibing-->
+<!--<div class="title">
+    <p>welcome to 1</p>
+    <p class="hey">welcome to 2</p>
+    <p> welcome 3</p>
+    <p> welcome 4</p>
+</div>
+--<script>
+    let x=document.querySelector(".title");
+    console.log(x.firstElementChild);
+    console.log(x.lastElementChild);
+    console.log(x.childNodes)// it gives all child
+    let y=document.querySelector(".hey");
+    console.log(y.previousElementSibling);// it gives output of welcome 1 bcuz it is the  previous element which sibiling tp present element
+    console.log(y.nextElementSibling);//same but next element
+    console.log(y.nextSibling);
+    console.log(y.previousSibling);
+</script>-->
+ <!--<div class="title">
+  <p class="text">welcome to here</p>
+        </div>
+        <script>
+            let x=document.querySelector(".text");
+            console.log(x.parentNode);
+        </script>-->
+
+
+<!--Manipulating the Html elements 
+ 1.creElement()to create a html element we use thsi method  so the document .create element () 
+        accepts an html tag name amd returns a new node with the element type--->
+        <!--<script>
+    let div=document.createElement("div");
+    console.log(div);// empty div tag
+    div.innerHTML="<p> wlecome to here</p>";
+to add the newly created div tag too the  our website
+document.body.appendChild(div);
+// add id or classes names also
+div.id="title";
+div.class="title";
+console.log(div);
+</script>-->
+
+<!--*******>
+<!-- 2.Append child() used to add a node to the end of the c
+ list of the child nodes of a specified parent node;
+ it also used to move the existig node to the new postion within the documnet
+<ul id="menu">
+   <li>home</li>
+   <li>about</li>
+   <li>blog</li>
+    </ul>
+<script>
+    let x=document.getElementById("menu");
+    let list=document.createElement("li")
+    list.innerHTML="contact";
+x.appendChild(list);
+</script>-->
+
+<!--************
+<!--3. TEXT CONTENT():to get the text content of a node and its descendants
+<ul id="menu">
+   <li>home</li>
+   <li>about</li>
+   <li>blog</li>
+    </ul>
+<script>
+    let x=document.getElementById("menu");
+   console.log(x)// it prints all the text with tags in menu 
+   console.log(x.textContent)//it prints all the text only 
+</script>
+<ul id="menu">
+   <li>home</li>
+   <li>about</li>
+   <li style="display:none;">blog</li>
+    </ul>
+<script>
+    let x=document.getElementById("menu");
+   console.log(x.innerText);
+   console.log(x.innerHTML);
+   //********
+  /* x.textContent="helllooo";//it remves all the list and add that hello to it
+   x.innerHTML="<h1>hellloooo</h1>";*/
+   
+ 4.******AFTER method-WE can use this methpd to insert one or more nodes after the particular element
+   let y=document.createElement("div");
+   y.innerHTML="hello im pavii";
+   x.after(y);
+   console.log();
+5*******APPEND() we can mutlpile elements sam elike append child 
+  ***PREPEND() add at first of treee 
+  let x=document.getElementById("menu");
+let div=document.createElement("div");
+div.innerHTML="<p> wlecome to here</p>";
+let y=document.createElement("p");
+   y.innerHTML="hello im pavii";
+   //x.after(div,y);
+  x.append(div,y);
+6.INSERTADJACENTHTML(position,text)
+  before begin ,after begin ,before end,after end
+let x=document.getElementById("menu");
+let y=document.createElement("div");
+   y.innerHTML="hello im pavii";
+x.insertAdjacentHTML("beforebegin","<li>KAISE HUA</li>");
+x.insertAdjacentElement("beforebegin",y);
+7.REPLECE CHILD(new child ,old child);
+
+
+8.CLONE NODE
+let newnode=originalnode.clonenode();
+ let x=document.getElementById("menu");
+ let newx=x.cloneNode(false);// false by deafult if true put then it has a copy
+ console.log(newx);
+
+9.REMOVE CHILD-mny more
+x.removeChild(x.firstElementChild);
+10.INSERTBEFORE()-parentnode.insertbefore(newnode,existingnode);
+let y=document.createElement("div");
+y.innerHTML="hello im pavii";
+x.insertBefore(y,x.firstChild);*/
+</script>
+
+<!--*******
+ATRIBUTE METHODS
+how can we get attribute value
+<input type="text" id="username" placeholder="enter username">
+<script>
+    let x=document.getElementById("username");
+    console.log(x.attributes);//it print in console id,type placeholder
+    //**get attribute
+   console.log(x.getAttribute("placeholder"));
+    // set attribute
+    console.log(x.setAttribute("class","user"));
+    console.log(x);
+    // has atribute returns true or false
+    console.log(x.hasAttribute("class"));
+    // remove attribute("placeholderr");
+</script>
+-->
+<!--*******DOM ON css
+<input type="text" id="username" placeholder="enter username"
+style="background-color: aquamarine;">
+<script>
+    let x=document.getElementById("username");
+   /* console.log(x.style.fontSize);// return inline css in console
+ we can also add css style 
+x.style.padding="10px";//it automatically appear on web page
+console.log(x);
+x.style.cssText="width:200px";//it overides again and adding this 
+x.style.cssText+="width:200px; height:100px";// concate  it adds both previus style and tis style
+console.log(x);*/
+</script>-->
+
+<!--- if we wnat to know the which styke property appilide on the html element
+we use getcomputedstyle
+<input type="text" id="username" placeholder="enter username">
+<script>
+let x=document.getElementById("username");
+console.log(window.getComputedStyle(x));
+console.log(window.getComputedStyle(x).fontSize);
+</script>-->
+
+<!--<h1 id="title" class="main message">great ppl</h1>
+<script>
+    //class name
+    let x=document.getElementById("title");
+    x.className+="new";
+    console.log(x);// goves two class namess
+
+    class list
+    console.log(x.classList);//withoit using append concatating method
+x.classList.add("newss","ne2");
+x.classList.remove("ne2","newss");
+x.classList.remove("ne2","ne3");
+x.classList.contains("ne2");
+x.classList.toggle("equal");//if it prenset then it remove it if not present it addas th at 
+
+console.log(x);
+
+</script>-->
+<!-- [EVENTS]
+An event is a an action that occiured on the web browser when we click on smtng
+,move,loadsetc...-->
+<div id="container">
+    <!--<button type="button">click here</button>
+we are not only clicking in the button 
+   u r actually clicking o theparents eelemeys body ,head,also
+   this click goes upto window object 
+   EVENT BUBBLING:):
+   event starts at the most specific element and flows towards least
+   specific element(button->div->body->head->html)
+   EVENT CAPTURING:reverse 
+ we may respond these events by creating the event handlers
+ (its is a piece a code that excutes ehen event occurs)
+ HTML ATTRIBUTES
+
+<button type="button" onclick="console.log('button clicked')"//this appear on console only>click here</button>
+ when an event occur the event handler passes an event object to a function
+<button type="button" onclick=displaymsg()>click here</button>
+</div>
+<script>
+  // this another way of printing the text in console.log
+  function displaymsg(){
+    console.log('button clicked from fn');
+  }
+    </script>-->
+  <!-- this gives wts there in the event object and type (click) and target element 
+ (div),,
+  we also use the 'this' keyword inside the event handler refers to the
+  target element  
+ <button id="btn" type="button"onclick="console.log(id)"
+  this gives the id value on the console when we clicked on the button  
+//////method 2 assign the event handler
+<button id="btn">clickhereee<button>
+  <script>
+    let x=document.getElementById("btn");
+    x.onclick=function(){
+    console,log("button clicked")
+    or
+    console,log(id);
+    btn.onclick=null;
+    then it removes the event handler
+    }
+  </script>
+  ///methid 
+  we have addeventlistener add event handler and removeecnenthandlelistener remove 
+addEventListener(event,function,useCapture)
+this function executes when the event occurs like the button clicked
+useCapture is boolean value default is false;
+
+  
+  -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </body>
